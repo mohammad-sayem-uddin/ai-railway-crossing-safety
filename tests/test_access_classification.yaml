@@ -24,11 +24,11 @@ limitations:
 - Reads performed by the repository's tests/conftest.py registry fingerprint are exempt (results/experiment_registry.jsonl,
   a text run-log).
 summary:
-  total_test_files: 187
+  total_test_files: 189
   synthetic_only: 118
   metadata_only: 29
   model_checkpoint_access: 16
-  processed_data_access: 9
+  processed_data_access: 11
   raw_media_access: 5
   unknown: 10
   safe_for_synthetic_runner: 147
@@ -1241,6 +1241,54 @@ test_files:
       errors: 0
       skipped: 0
       passed: 33
+  tests/test_mission141_evidence.py:
+    access_dirs:
+    - data/manifests
+    - results/upright_inference_v2
+    access_paths:
+    - results/upright_inference_v2/UPRIGHT_INFERENCE_MANIFEST.json
+    - data/manifests/camera_sync_offsets_candidate.yaml
+    - data/manifests/layer_b_v2_annotation_inventory.json
+    blocked_attempts:
+      PROCESSED_DATA: 2
+    category: PROCESSED_DATA_ACCESS
+    child_processes_guarded: false
+    evidence: dynamic_run_under_read_blocking_guard
+    reason: Attempted 2 blocked read(s) of PROCESSED_DATA locations; e.g. results/upright_inference_v2/UPRIGHT_INFERENCE_MANIFEST.json
+      via io.open in test_union_camera_coverage_and_signed_offset_direction (setup).
+    safe_for_synthetic_runner: false
+    sha256: cd057167779729b274c2da6b686f72ca784b5fdc3d5e3f49d362478dba97d328
+    spawns_child_process: false
+    static_hints: []
+    tests:
+      failed: 1
+      errors: 3
+      skipped: 0
+      passed: 0
+  tests/test_mission14_dashboard.py:
+    access_dirs:
+    - data/manifests
+    - results/upright_inference_v2
+    access_paths:
+    - results/upright_inference_v2/UPRIGHT_INFERENCE_MANIFEST.json
+    - data/manifests/camera_sync_offsets_candidate.yaml
+    - data/manifests/layer_b_v2_annotation_inventory.json
+    blocked_attempts:
+      PROCESSED_DATA: 3
+    category: PROCESSED_DATA_ACCESS
+    child_processes_guarded: false
+    evidence: dynamic_run_under_read_blocking_guard
+    reason: Attempted 3 blocked read(s) of PROCESSED_DATA locations; e.g. results/upright_inference_v2/UPRIGHT_INFERENCE_MANIFEST.json
+      via io.open in test_selected_event_identity_and_provenance (call).
+    safe_for_synthetic_runner: false
+    sha256: 48fbe7a8e9f38754cb9b2127708c73d30fe43d2c66350c119f5841416011784c
+    spawns_child_process: false
+    static_hints: []
+    tests:
+      failed: 3
+      errors: 0
+      skipped: 0
+      passed: 1
   tests/test_mission4b_review_operations.py:
     access_dirs:
     - data/ground_truth/reviews/engine_events

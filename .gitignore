@@ -1,5 +1,9 @@
 # ==============================================================================
-# Railway Level-Crossing Safety Research Framework (.gitignore)
+# Train Gate Automation — Railway Level-Crossing Safety Research (.gitignore)
+# ==============================================================================
+# Evidence-bearing trees (results/, experiments/, docs/generated/,
+# data/ground_truth/, configs/, data/cache/, results/experiments/cache/)
+# remain deliberately tracked for scientific reproducibility.
 # ==============================================================================
 
 # --- Operating System & Editor Artifacts ---
@@ -8,17 +12,31 @@
 ._*
 .Spotlight-V100
 .Trashes
+.AppleDouble
+.LSOverride
 ehthumbs.db
 Thumbs.db
 *.swp
 *.swo
 *~
+*.bak
+*.orig
+*.rej
+*.old
+*.tmp
+*.temp
 .idea/
 .vscode/
 *.sublime-project
 *.sublime-workspace
+.claude/
+.cursor/
+.windsurf/
+.antigravity/
+.gemini/
+.aider*
 
-# --- Python Runtime & Bytecode ---
+# --- Python Runtime, Packaging & Virtual Environments ---
 __pycache__/
 *.py[cod]
 *$py.class
@@ -41,169 +59,53 @@ share/python-wheels/
 .installed.cfg
 *.egg
 MANIFEST
-
-# --- Virtual Environments ---
-.venv
+cython_debug/
+pip-wheel-metadata/
+pip-log.txt
 .venv/
-venv
 venv/
-ENV
 ENV/
-env
 env/
 env.bak/
 venv.bak/
 
-# --- Testing, Typing, & Linting Caches ---
-.pytest_cache
+# --- Node / Dashboard Tooling ---
+node_modules/
+npm-debug.log*
+
+# --- Testing, Typing, Linting & Profiling Caches ---
 .pytest_cache/
-.mypy_cache
 .mypy_cache/
-.ruff_cache
 .ruff_cache/
-.coverage
-.coverage.*
-htmlcov/
-nosetests.xml
-coverage.xml
-*.cover
-*.py,cover
 .hypothesis/
-
-# --- Jupyter & Notebook Caches ---
-.ipynb_checkpoints/
-*-checkpoint.ipynb
-
-# --- Environment Variables & Secrets ---
-.env
-.env.*
-!.env.example
-*.pem
-*.key
-*.cert
-*.crt
-
-# --- Scratch & Pilot Inspection Workspace ---
-# (Maintained locally on disk for researcher review; excluded from version control)
-scratch
-scratch/
-.commandcode/
-.probe_write_test
-
-# --- Large Raw Media & External Datasets ---
-# Original multi-gigabyte recordings and training corpora
-data/raw/layer_b/
-data/raw/audio/*
-!data/raw/audio/.gitkeep
-data/raw/vision/*
-!data/raw/vision/.gitkeep
-data/processed/
-ESC-50-master
-ESC-50-master/
-Unseen_Video
-Unseen_Video/
-
-# Preserve directory anchors in data/
-!data/raw/audio/.gitkeep
-!data/raw/vision/.gitkeep
-!data/interim/.gitkeep
-!data/metadata/.gitkeep
-!data/splits/.gitkeep
-
-# --- Large Trained Model Weights & Training Dumps ---
-*.pt
-*.pth
-*.onnx
-*.tflite
-*.engine
-experiments/**/checkpoints/train_batch*.jpg
-experiments/**/checkpoints/val_batch*.jpg
-experiments/**/checkpoints/test_batch*.jpg
-
-# Preserve model and experiment directory anchors
-!models/.gitkeep
-!experiments/**/.gitkeep
-
-# --- Runtime Outputs & Temporary Files ---
-outputs/temp_uploads
-outputs/temp_uploads/
-outputs/video_tests
-outputs/video_tests/
-outputs/*.mov
-outputs/*.mp4
-outputs/*.avi
-outputs/*.png
-outputs/*.jpg
-!outputs/.gitkeep
-
-# --- Logs ---
-*.log
-logs/
-
-# ==============================================================================
-# Repository maintenance additions (2026-11-08)
-# Narrow additions only. Evidence-bearing trees (results/, experiments/,
-# docs/generated/, data/ground_truth/, configs/) remain deliberately tracked.
-# Derived experiment caches under data/cache/ and results/experiments/cache/
-# are intentional versioned artifacts and are NOT ignored.
-# ==============================================================================
-
-# --- Additional tool caches ---
 .tox/
 .nox/
-
-# --- Additional macOS artifacts ---
-.AppleDouble
-.LSOverride
-
-# --- Temporary files ---
-*.tmp
-*.temp
-
-# --- Additional credential bundles (defense in depth; .env* covered above) ---
-*.p12
-*.pfx
-id_rsa
-id_ed25519
-
-# --- Large regenerated exploratory tick traces (49 MB; bit-identical hashes in replay_summary.json) ---
-results/exploratory_execution/replays/traces/
-
-# ==============================================================================
-# Repository maintenance additions (2026-11-14)
-# Narrow hygiene patterns only; evidence-bearing trees remain tracked.
-# ==============================================================================
-
-# --- Additional Python, build, lint, typing & benchmark caches ---
 .cache/
 .benchmarks/
 .pyre/
 .pytype/
 .dmypy.json
 dmypy.json
-cython_debug/
-pip-wheel-metadata/
-pip-log.txt
-test-results/
+.coverage
+.coverage.*
+coverage.xml
 coverage.json
+htmlcov/
+nosetests.xml
+test-results/
+*.cover
+*.py,cover
 *.prof
 *.lprof
 
-# --- Additional editor, IDE & local agent workspaces ---
-.claude/
-.cursor/
-.windsurf/
-.antigravity/
-.gemini/
-.aider*
+# --- Jupyter & Notebook Caches ---
+.ipynb_checkpoints/
+*-checkpoint.ipynb
 
-# --- Additional backup & conflict files ---
-*.bak
-*.orig
-*.rej
-*.old
-
-# --- Additional environment & credential files (defense in depth) ---
+# --- Environment Variables, Secrets & Private Local Authorizations ---
+.env
+.env.*
+!.env.example
 .envrc
 .netrc
 secrets/
@@ -211,11 +113,69 @@ kaggle.json
 *credentials*.json
 *service-account*.json
 *service_account*.json
+*.pem
+*.key
+*.cert
+*.crt
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+data/governance/AUTH-MEDIA-ACCESS.json
 
-# --- Large ML weights & training run dumps ---
+# --- Scratch & Local Inspection Workspaces ---
+scratch/
+.commandcode/
+.probe_write_test
+
+# --- Large Raw Media & External Datasets ---
+data/raw/layer_b/
+data/raw/audio/*
+!data/raw/audio/.gitkeep
+data/raw/vision/*
+!data/raw/vision/.gitkeep
+data/processed/
+ESC-50-master/
+Unseen_Video/
+
+# Preserve directory anchors in data/
+!data/interim/.gitkeep
+!data/metadata/.gitkeep
+!data/splits/.gitkeep
+
+# --- Model Weights, Training Dumps & Ultralytics Caches ---
+*.pt
+*.pth
+*.onnx
+*.tflite
+*.engine
 *.safetensors
 *.ckpt
 *.bin
-/runs/
-/wandb/
-/mlruns/
+*.cache
+runs/
+wandb/
+mlruns/
+experiments/**/checkpoints/train_batch*.jpg
+experiments/**/checkpoints/val_batch*.jpg
+experiments/**/checkpoints/test_batch*.jpg
+
+# Preserve directory anchors
+!models/.gitkeep
+!experiments/**/.gitkeep
+
+# --- Runtime Outputs, Rendered Demo Derivatives & Large Replay Traces ---
+outputs/temp_uploads/
+outputs/video_tests/
+outputs/*.mov
+outputs/*.mp4
+outputs/*.avi
+outputs/*.png
+outputs/*.jpg
+!outputs/.gitkeep
+demo_dashboard/exports/
+results/exploratory_execution/replays/traces/
+
+# --- Logs ---
+*.log
+logs/
